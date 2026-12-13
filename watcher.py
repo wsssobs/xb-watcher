@@ -2,7 +2,7 @@ import os
 import requests
 import xml.etree.ElementTree as ET
 
-NTFY_TOPIC = "xb-mall-opening"
+NTFY_TOPIC = "xb-mall-booking"
 KEYWORDS = ["xb mall", "xb-mall", "xb esthell", "xb-esthell", "pvr: xb", "pvr xb"]
 PROOF_FILE = "verified.txt"
 
