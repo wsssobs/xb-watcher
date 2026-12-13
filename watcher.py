@@ -2,7 +2,7 @@ import os
 import requests
 import xml.etree.ElementTree as ET
 
-NTFY_TOPIC = "xb-mall-booking"
+NTFY_TOPIC = "xb-mall-opening"
 KEYWORDS = ["xb mall", "xb-mall", "xb esthell", "xb-esthell", "pvr: xb", "pvr xb"]
 PROOF_FILE = "verified.txt"
 
@@ -67,4 +67,18 @@ if any(k in bms_text for k in KEYWORDS):
     push(
         "BOOKINGS LIVE (BookMyShow)!",
         "PVR XB Mall is now live on BookMyShow! Tap to book.",
-        "
+        "https://in.bookmyshow.com/explore/cinemas-chennai",
+    )
+    print("XB Mall FOUND on BMS!")
+else:
+    indexed = check_indexed_pages()
+    if indexed:
+        source, link = indexed
+        push(
+            f"BOOKINGS LIVE ({source})!",
+            f"PVR XB Mall is now live on {source}! Tap to book.",
+            link,
+        )
+        print(f"XB Mall FOUND on {source}!")
+    else:
+        print("XB Mall not live yet.")
